@@ -5,7 +5,6 @@ import {
   Star,
   ArrowRight,
   Play,
-  Plus,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import MovieCard from '../components/MovieCard'
@@ -69,27 +68,16 @@ function Dashboard() {
 
   return (
     <div className="space-y-9">
-      <section className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-            Welcome Back
-          </p>
-          <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            Your Movie Collection
-          </h1>
-          <p className="mt-2 text-sm text-gray-400">
-            Organize your watchlist, rate what you watch, and track your viewing history.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="flex w-fit items-center gap-2 rounded-xl bg-[#E50914] px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
-        >
-          <Plus size={18} />
-          Add New Movie
-        </button>
+      <section>
+        <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+          Welcome Back
+        </p>
+        <h1 className="mt-2 text-3xl font-bold md:text-4xl">
+          Your Movie Collection
+        </h1>
+        <p className="mt-2 text-sm text-gray-400">
+          Organize your watchlist, rate what you watch, and track your viewing history.
+        </p>
       </section>
 
       <section className="grid grid-cols-2 gap-4 xl:grid-cols-4">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Bookmark, Eye, Play, Trash2, Search, Plus } from 'lucide-react'
+import { Bookmark, Eye, Play, Trash2, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import MoviePoster from '../../components/MoviePoster'
 import StatusBadge from '../../components/StatusBadge'
@@ -40,24 +40,14 @@ export default function Watchlist() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-            Up Next
-          </p>
-          <h1 className="mt-2 text-3xl font-bold">My Watchlist</h1>
-          <p className="mt-1 text-sm text-gray-400">
-            Organize movies you plan to watch or are currently watching.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="flex items-center gap-2 rounded-xl bg-[#E50914] px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
-        >
-          <Plus size={18} /> Add Movie
-        </button>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+          Up Next
+        </p>
+        <h1 className="mt-2 text-3xl font-bold">My Watchlist</h1>
+        <p className="mt-1 text-sm text-gray-400">
+          Organize movies you plan to watch or are currently watching.
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4">

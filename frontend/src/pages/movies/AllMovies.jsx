@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Search, Plus, RotateCcw, Film } from 'lucide-react'
+import { Search, RotateCcw, Film } from 'lucide-react'
 import MovieCard from '../../components/MovieCard'
 import EmptyState from '../../components/EmptyState'
 import { useMovies } from '../../context/MovieContext'
@@ -89,24 +89,14 @@ export default function AllMovies() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-            Your Collection
-          </p>
-          <h1 className="mt-2 text-3xl font-bold">All Movies</h1>
-          <p className="mt-1 text-sm text-gray-400">
-            {filteredMovies.length} of {movies.length} movies shown
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="flex items-center gap-2 rounded-xl bg-[#E50914] px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
-        >
-          <Plus size={18} /> Add Movie
-        </button>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+          Your Collection
+        </p>
+        <h1 className="mt-2 text-3xl font-bold">All Movies</h1>
+        <p className="mt-1 text-sm text-gray-400">
+          {filteredMovies.length} of {movies.length} movies shown
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/5 bg-[#1A2638] p-4 sm:grid-cols-2 lg:grid-cols-6">

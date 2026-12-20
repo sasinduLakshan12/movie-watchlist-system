@@ -104,12 +104,12 @@
     "director": "Bong Joon-ho",
     "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
     "description": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
-    "status": "WATCHED",
+    "status": "WATCHING",
     "rating": 9,
     "review": "Razor-sharp social satire with brilliant pacing and unforgettable twists.",
     "isFavorite": true,
     "addedDate": "2026-12-10",
-    "watchedDate": "2026-12-11"
+    "watchedDate": null
   },
   {
     "id": "mov-spiderverse-2018",
@@ -120,7 +120,7 @@
     "director": "Bob Persichetti",
     "posterUrl": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
     "description": "Teen Miles Morales becomes the Spider-Man of his universe and must join with five spider-powered individuals from other dimensions.",
-    "status": "PLANNED",
+    "status": "WATCHING",
     "rating": null,
     "review": "",
     "isFavorite": false,

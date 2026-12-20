@@ -1,19 +1,42 @@
 import { useEffect, useState } from 'react'
-import { X, Star, Heart, Film } from 'lucide-react'
+import { X, Star, Heart, Film, Upload } from 'lucide-react'
 import { useMovies } from '../context/MovieContext'
 import { extractErrorMessage } from '../services/api'
 
+function resizeImageToDataUrl(file, maxWidth = 450) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const img = new Image()
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width)
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.82))
+      }
+      img.onerror = () => reject(new Error('Could not read the selected image.'))
+      img.src = reader.result
+    }
+    reader.onerror = () => reject(new Error('Failed to load image file.'))
+    reader.readAsDataURL(file)
+  })
+}
+
 const GENRE_SUGGESTIONS = [
-  'Sci-Fi',
   'Action',
-  'Thriller',
-  'Drama',
-  'Comedy',
-  'Animation',
-  'Horror',
   'Adventure',
-  'Fantasy',
+  'Animation',
+  'Comedy',
   'Documentary',
+  'Drama',
+  'Fantasy',
+  'Horror',
+  'Romance',
+  'Sci-Fi',
+  'Thriller',
 ]
 
 function buildInitialForm(movie) {
@@ -141,20 +164,34 @@ export function MovieForm({ initialMovie = null, onSuccess, onCancel }) {
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-400">
             Genre *
           </label>
-          <input
-            type="text"
-            list="movie-genre-options"
+          <select
             required
-            value={form.genre}
-            onChange={(e) => handleChange('genre', e.target.value)}
-            placeholder="e.g. Sci-Fi"
+            value={
+              GENRE_SUGGESTIONS.includes(form.genre) ? form.genre : '__OTHER__'
+            }
+            onChange={(e) => {
+              const val = e.target.value
+              handleChange('genre', val === '__OTHER__' ? '' : val)
+            }}
             className="w-full rounded-xl border border-white/10 bg-[#101827] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#E50914]"
-          />
-          <datalist id="movie-genre-options">
+          >
             {GENRE_SUGGESTIONS.map((g) => (
-              <option key={g} value={g} />
+              <option key={g} value={g}>
+                {g}
+              </option>
             ))}
-          </datalist>
+            <option value="__OTHER__">Other (Custom)...</option>
+          </select>
+          {!GENRE_SUGGESTIONS.includes(form.genre) && (
+            <input
+              type="text"
+              required
+              value={form.genre}
+              onChange={(e) => handleChange('genre', e.target.value)}
+              placeholder="Enter custom genre (e.g. Rom-Com)"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#101827] px-4 py-2 text-sm text-white outline-none transition focus:border-[#E50914]"
+            />
+          )}
         </div>
 
         <div>
@@ -252,15 +289,36 @@ export function MovieForm({ initialMovie = null, onSuccess, onCancel }) {
 
         <div className="sm:col-span-2">
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Poster URL (optional)
+            Poster URL or Upload Image (optional)
           </label>
-          <input
-            type="url"
-            value={form.posterUrl}
-            onChange={(e) => handleChange('posterUrl', e.target.value)}
-            placeholder="https://..."
-            className="w-full rounded-xl border border-white/10 bg-[#101827] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#E50914]"
-          />
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              value={form.posterUrl}
+              onChange={(e) => handleChange('posterUrl', e.target.value)}
+              placeholder="Paste image URL (https://...) or upload from PC"
+              className="w-full rounded-xl border border-white/10 bg-[#101827] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#E50914]"
+            />
+            <label className="flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#243044] px-4 py-2.5 text-xs font-semibold text-gray-200 transition hover:bg-white/10">
+              <Upload size={15} />
+              Upload Image
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0]
+                  if (!file) return
+                  try {
+                    const dataUrl = await resizeImageToDataUrl(file)
+                    handleChange('posterUrl', dataUrl)
+                  } catch (err) {
+                    setError(err.message)
+                  }
+                }}
+              />
+            </label>
+          </div>
         </div>
 
         <div className="sm:col-span-2">
